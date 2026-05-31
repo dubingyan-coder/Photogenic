@@ -1,0 +1,14 @@
+﻿node_modules
+.next
+out
+dist
+coverage
+.env
+.env.local
+.env.*.local
+__pycache__
+.pytest_cache
+.venv
+.ruff_cache
+*.pyc
+.DS_Store
