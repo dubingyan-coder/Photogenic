@@ -9,6 +9,9 @@ coverage
 __pycache__
 .pytest_cache
 .venv
+.uv-cache
+.tmp
 .ruff_cache
+*.tsbuildinfo
 *.pyc
 .DS_Store

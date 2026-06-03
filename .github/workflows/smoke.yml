@@ -1,0 +1,51 @@
+name: Smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      frontend_url:
+        description: "Vercel 前端地址，例如 https://your-photogenic-web.vercel.app"
+        required: true
+        type: string
+      api_base_url:
+        description: "Render 后端地址，例如 https://your-photogenic-api.onrender.com"
+        required: true
+        type: string
+      smoke_timeout_ms:
+        description: "单个 smoke 请求超时时间，单位毫秒"
+        required: false
+        default: "10000"
+        type: string
+
+jobs:
+  smoke:
+    name: Public smoke
+    runs-on: ubuntu-latest
+    env:
+      FRONTEND_URL: ${{ inputs.frontend_url }}
+      API_BASE_URL: ${{ inputs.api_base_url }}
+      NEXT_PUBLIC_API_BASE_URL: ${{ inputs.api_base_url }}
+      APP_ENV: production
+      CORS_ORIGINS: ${{ inputs.frontend_url }}
+      UPLOAD_STORAGE_MODE: mock
+      SMOKE_TIMEOUT_MS: ${{ inputs.smoke_timeout_ms }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install web dependencies
+        run: npm ci
+        working-directory: apps/web
+
+      - name: Validate deploy environment
+        run: npm run deploy:check-env
+
+      - name: Smoke test
+        run: npm run smoke:test

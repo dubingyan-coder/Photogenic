@@ -5,14 +5,14 @@ Next.js 前端应用。
 ## 运行
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 ## 测试
 
 ```bash
-pnpm test
-pnpm test:e2e
-pnpm build
+npm test
+npm run test:e2e
+npm run build
 ```

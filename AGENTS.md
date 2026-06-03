@@ -66,7 +66,7 @@ MVP 不包含：
 - TypeScript
 - Tailwind CSS v4
 - shadcn/ui
-- pnpm
+- npm
 - Vitest
 - Playwright
 
@@ -203,7 +203,7 @@ apps/api
 
 ```bash
 cd apps/web
-pnpm install
+npm install
 ```
 
 ### 7.2 后端安装
@@ -219,7 +219,7 @@ uv sync
 
 ```bash
 cd apps/web
-pnpm dev
+npm run dev
 ```
 
 默认本地地址通常为：
@@ -232,6 +232,15 @@ http://localhost:3000
 
 ```bash
 cd apps/api
+uv run fastapi dev app/main.py
+```
+
+Windows PowerShell 如遇到 `uv cache` 权限问题或 FastAPI CLI 输出 Unicode 导致 GBK 编码错误，可先设置：
+
+```powershell
+$env:UV_CACHE_DIR="D:\Photogenic\.uv-cache"
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
 uv run fastapi dev app/main.py
 ```
 
@@ -259,21 +268,21 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 
 ```bash
 cd apps/web
-pnpm test
+npm test
 ```
 
 ### 9.2 前端端到端测试
 
 ```bash
 cd apps/web
-pnpm test:e2e
+npm run test:e2e
 ```
 
 ### 9.3 前端构建检查
 
 ```bash
 cd apps/web
-pnpm build
+npm run build
 ```
 
 ### 9.4 后端测试
@@ -300,9 +309,9 @@ uv run pytest
 
 ```bash
 cd apps/web
-pnpm build
-pnpm test
-pnpm test:e2e
+npm run build
+npm test
+npm run test:e2e
 ```
 
 ### 10.2 后端部署
@@ -519,3 +528,13 @@ MVP 北极星指标：
 - 涉及用户行为的功能已埋点。
 - 涉及隐私、AI、外部内容的功能已满足合规边界。
 - 相关命令可以正常运行，或已记录不能运行的原因。
+
+## 18. 语言约定
+
+- 所有回复、思考过程、命令说明、日志输出**必须使用简体中文**，禁止使用英文（代码和技术术语除外）。
+- 当你需要解释技术问题、描述操作步骤时，优先使用通俗易懂的中文，必要时可保留关键英文术语。
+
+## 19. 沟通约定
+
+- 每次执行关键操作前，用中文简要说明你的操作目的和步骤，方便理解。
+- 遇到文件编码、乱码问题时，优先以 UTF-8 格式读取文件，并在回复中说明处理方式。

@@ -1,8 +1,10 @@
-﻿from fastapi import APIRouter
+from fastapi import APIRouter
+
+from app.core.responses import ApiResponse, ok
 
 router = APIRouter()
 
 
-@router.get("")
-def health_check() -> dict[str, str]:
-    return {"status": "ok"}
+@router.get("", response_model=ApiResponse[dict[str, str]])
+def health_check() -> ApiResponse[dict[str, str]]:
+    return ok({"status": "ok"})

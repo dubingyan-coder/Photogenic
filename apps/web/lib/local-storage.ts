@@ -13,3 +13,8 @@ export function writeLocalJson<T>(key: string, value: T) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(key, JSON.stringify(value));
 }
+
+export function removeLocalValue(key: string) {
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(key);
+}
