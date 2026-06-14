@@ -6,13 +6,12 @@
     "check": "npm run check:web && npm run check:api",
     "check:api": "node scripts/check-api.mjs",
     "check:web": "node scripts/check-web.mjs",
+    "dev": "node scripts/dev.mjs",
     "format": "npm --prefix apps/web exec prettier -- --check \"*.{json,md,yml,yaml}\" \"docs/**/*.md\" \"scripts/**/*.mjs\"",
     "precommit": "powershell -ExecutionPolicy Bypass -File scripts/pre-commit.ps1",
-    "deploy:check-config": "node scripts/validate-deploy-config.mjs",
-    "deploy:check-env": "node scripts/validate-deploy-env.mjs",
-    "release:preflight": "node scripts/release-preflight.mjs",
-    "smoke:local": "node scripts/smoke-local.mjs",
-    "smoke:test": "node scripts/smoke-test.mjs"
+    "preflight": "node scripts/preflight.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "smoke:local": "node scripts/smoke-local.mjs"
   },
   "devDependencies": {
     "prettier": "latest"

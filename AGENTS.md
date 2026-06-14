@@ -292,53 +292,11 @@ cd apps/api
 uv run pytest
 ```
 
-## 10. 部署方法
-
-### 10.1 前端部署
-
-前端部署到 Vercel。
-
-部署要求：
-
-- 设置前端环境变量
-- 配置后端 API 地址
-- 确认生产构建通过
-- 确认响应式页面在桌面端和移动端可用
-
-上线前至少运行：
-
-```bash
-cd apps/web
-npm run build
-npm test
-npm run test:e2e
-```
-
-### 10.2 后端部署
-
-后端部署到 Render。
-
-部署要求：
-
-- 配置 Python 运行环境
-- 配置 `uv` 或等价依赖安装方式
-- 设置后端环境变量
-- 配置 CORS，允许前端生产域名访问
-- 配置健康检查接口
-
-上线前至少运行：
-
-```bash
-cd apps/api
-uv sync
-uv run pytest
-```
-
-### 10.3 环境变量
+## 10. 环境变量
 
 不要提交真实密钥。
 
-应提供示例文件：
+已提供示例文件：
 
 - `apps/web/.env.example`
 - `apps/api/.env.example`
@@ -347,11 +305,11 @@ uv run pytest
 
 ```text
 # 前端
-NEXT_PUBLIC_API_BASE_URL=
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 
 # 后端
-APP_ENV=
-CORS_ORIGINS=
+APP_ENV=development
+CORS_ORIGINS=http://localhost:3000
 AI_TEXT_SERVICE_ENDPOINT=
 AI_IMAGE_SERVICE_ENDPOINT=
 POI_SERVICE_ENDPOINT=
@@ -360,7 +318,7 @@ EMAIL_SERVICE_ENDPOINT=
 SMS_SERVICE_ENDPOINT=
 ```
 
-具体第三方供应商暂不固定，因此变量名可以根据实际服务调整，但必须保留示例文件。
+本项目为本地运行，第三方服务未配置时将使用 mock / 兜底能力。
 
 ## 11. 开发规则
 
